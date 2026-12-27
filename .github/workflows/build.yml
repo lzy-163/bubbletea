@@ -30,6 +30,11 @@ jobs:
       - name: Test
         run: go test ./...
 
+      - name: Install Go for examples
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: examples/go.mod
+
       - name: Build examples
         run: |
           go mod tidy
@@ -39,6 +44,11 @@ jobs:
       - name: Test examples
         run: go test -v ./...
         working-directory: ./examples
+
+      - name: Restore matrix Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
 
       - name: Build tutorials
         run: |
